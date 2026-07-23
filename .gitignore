@@ -1,0 +1,9 @@
+pb_data/
+pb_rss
+pb-rss
+pb-rss-*
+rssview
+rssview_*
+*.zip
+*.exe
+.DS_Store

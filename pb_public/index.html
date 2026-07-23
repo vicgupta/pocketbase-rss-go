@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PB RSS Viewer</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="top">
+      <div class="brand">
+        <span class="logo">◈</span>
+        <div>
+          <strong>PB RSS</strong>
+          <small>Go + PocketBase</small>
+        </div>
+      </div>
+      <div id="userBar" class="user-bar hidden"></div>
+    </header>
+
+    <main>
+      <section id="authView" class="panel auth">
+        <h1>Sign in</h1>
+        <p class="muted">RSS reader powered by PocketBase (Go).</p>
+        <form id="authForm" class="stack">
+          <label>Email <input type="email" id="email" required autocomplete="username" /></label>
+          <label>Password <input type="password" id="password" required minlength="8" autocomplete="current-password" /></label>
+          <div class="row">
+            <button type="submit">Log in</button>
+            <button type="button" id="signupBtn" class="ghost">Sign up</button>
+          </div>
+          <p id="authError" class="error"></p>
+        </form>
+      </section>
+
+      <section id="readerView" class="reader hidden">
+        <aside class="sidebar">
+          <form id="addFeedForm" class="add-feed">
+            <input type="url" id="feedUrl" placeholder="https://example.com/feed.xml" required />
+            <button type="submit">Add</button>
+          </form>
+          <p id="feedMsg" class="msg"></p>
+          <div class="side-actions">
+            <button type="button" id="refreshBtn" class="ghost small">Refresh</button>
+            <button type="button" id="filterUnread" class="ghost small active">Unread</button>
+            <button type="button" id="filterAll" class="ghost small">All</button>
+          </div>
+          <nav id="feedList" class="feed-list"></nav>
+        </aside>
+        <section class="items">
+          <header class="items-head">
+            <h2 id="itemsTitle">Unread</h2>
+            <span id="itemsCount" class="muted"></span>
+          </header>
+          <div id="itemList" class="item-list"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
